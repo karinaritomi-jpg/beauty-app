@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>L'Éclat - Personal Glow Up Concierge</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: エレガントな明朝体・セリフ体・筆記体フォントの読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Luxury Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* CSS変数によるテーマカラー管理（デフォルトは薄紫：Lavender） */
+        :root {
+            --accent-color: #A688FA;
+            --accent-light: #F3EFFF;
+            --accent-dark: #7C5CE6;
+            --accent-gradient: linear-gradient(135deg, #B99AFF 0%, #8E6CEF 100%);
+            --accent-shadow: rgba(166, 136, 250, 0.25);
+        }
+
+        /* テーマ別カラー定義 */
+        [data-theme="lavender"] {
+            --accent-color: #A688FA;
+            --accent-light: #F5F2FF;
+            --accent-dark: #7C5CE6;
+            --accent-gradient: linear-gradient(135deg, #C4B0FF 0%, #9270F5 100%);
+            --accent-shadow: rgba(166, 136, 250, 0.25);
+        }
+        [data-theme="pink"] {
+            --accent-color: #E88D9E;
+            --accent-light: #FDF2F4;
+            --accent-dark: #C96477;
+            --accent-gradient: linear-gradient(135deg, #F4B3C0 0%, #DF7488 100%);
+            --accent-shadow: rgba(232, 141, 158, 0.25);
+        }
+        [data-theme="skyblue"] {
+            --accent-color: #7BB8D8;
+            --accent-light: #F0F7FB;
+            --accent-dark: #4E93B8;
+            --accent-gradient: linear-gradient(135deg, #A3D1EA 0%, #64A5C8 100%);
+            --accent-shadow: rgba(123, 184, 216, 0.25);
+        }
+        [data-theme="gold"] {
+            --accent-color: #C5A059;
+            --accent-light: #FAF6EE;
+            --accent-dark: #9E7B36;
+            --accent-gradient: linear-gradient(135deg, #DFC286 0%, #B58E43 100%);
+            --accent-shadow: rgba(197, 160, 89, 0.25);
+        }
+        [data-theme="silver"] {
+            --accent-color: #8E959E;
+            --accent-light: #F4F5F7;
+            --accent-dark: #636A73;
+            --accent-gradient: linear-gradient(135deg, #B8BFC7 0%, #7A828C 100%);
+            --accent-shadow: rgba(142, 149, 158, 0.25);
+        }
+        [data-theme="green"] {
+            --accent-color: #7FA88C;
+            --accent-light: #F2F7F4;
+            --accent-dark: #568064;
+            --accent-gradient: linear-gradient(135deg, #A6C7B0 0%, #6B9679 100%);
+            --accent-shadow: rgba(127, 168, 140, 0.25);
+        }
+
+        /* フォント設定：丸みを排除したシャープでエレガントな書体 */
+        body {
+            font-family: 'Shippori Mincho', serif;
+            background-color: #F2F2F4;
+            color: #2C2A29;
+            letter-spacing: 0.04em;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-english {
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 0.08em;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+            letter-spacing: 0.03em;
+        }
+
+        /* カスタムユーティリティ */
+        .text-accent { color: var(--accent-color); }
+        .text-accent-dark { color: var(--accent-dark); }
+        .bg-accent { background-color: var(--accent-color); }
+        .bg-accent-light { background-color: var(--accent-light); }
+        .bg-accent-gradient { background: var(--accent-gradient); }
+        .border-accent { border-color: var(--accent-color); }
+        .shadow-luxury {
+            box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.04), 0 3px 10px -2px var(--accent-shadow);
+        }
+
+        /* スマートフォンフレーム設計 */
+        .mobile-shell {
+            max-width: 430px;
+            width: 100%;
+            min-height: 100vh;
+            margin: 0 auto;
+            background-color: #FAFAFA;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        /* 洗練されたカードとボタンのアニメーション */
+        .luxury-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(232, 232, 235, 0.9);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-luxury {
+            background: var(--accent-gradient);
+            color: white;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 14px var(--accent-shadow);
+        }
+        .btn-luxury:active {
+            transform: scale(0.98);
+        }
+
+        /* カウンセリング選択ボタン（確実にタップ＆状態反映されるカスタムCSS） */
+        .option-tile {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            border: 1px solid #E5E7EB;
+            background-color: #FFFFFF;
+            color: #374151;
+            transition: all 0.2s ease;
+        }
+        .option-tile:active {
+            transform: scale(0.97);
+        }
+        .option-tile.is-selected {
+            border-color: var(--accent-color);
+            background-color: var(--accent-light);
+            color: var(--accent-dark);
+            font-weight: 600;
+            box-shadow: 0 2px 8px var(--accent-shadow);
+        }
+        .option-tile .check-badge {
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.2s ease;
+            color: var(--accent-dark);
+        }
+        .option-tile.is-selected .check-badge {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* カスタムチェックボックス */
+        .custom-checkbox {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 1.5px solid var(--accent-color);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+        .custom-checkbox:checked {
+            background: var(--accent-gradient);
+            border-color: transparent;
+        }
+        .custom-checkbox:checked::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: white;
+            font-size: 12px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* フェードアニメーション */
+        .fade-in {
+            animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ローディングスピナー */
+        .luxury-spinner {
+            width: 44px;
+            height: 44px;
+            border: 2px solid var(--accent-light);
+            border-top-color: var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* アバター選択状態 */
+        .avatar-choice.is-selected {
+            ring: 2px;
+            box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--accent-color);
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+<body data-theme="lavender">
+
+    <!-- スマートフォンサイズコンテナ -->
+    <div class="mobile-shell">
+
+        <!-- ヘッダー -->
+        <header class="w-full bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-0 z-40">
+            <div class="px-4 py-3 flex justify-between items-center">
+                <div class="flex items-baseline gap-1.5 cursor-pointer" onclick="handleLogoClick()">
+                    <span class="font-script text-3xl text-accent leading-none">L'Éclat</span>
+                    <span class="font-english text-[10px] tracking-widest text-gray-400 uppercase">Beauty & Mind</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="header-recounsel-btn" onclick="openOnboarding(true)" class="text-[11px] text-gray-600 hover:text-accent active:scale-95 transition-all px-2.5 py-1.5 border border-gray-200 rounded-md flex items-center gap-1 bg-white">
+                        <i class="fa-solid fa-wand-magic-sparkles text-accent text-[10px]"></i>
+                        <span>再診断</span>
+                    </button>
+                    <button type="button" onclick="toggleSettingsModal()" class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 active:scale-95 transition-all bg-white" aria-label="テーマ設定">
+                        <i class="fa-solid fa-sliders text-xs"></i>
+                    </button>
+                    <!-- 右端のアカウントアイコンボタン -->
+                    <button type="button" id="header-account-btn" onclick="openAccountModal()" class="hidden w-9 h-9 rounded-full border-2 border-white shadow-sm overflow-hidden flex items-center justify-center active:scale-95 transition-all ring-1 ring-gray-200" aria-label="マイアカウント">
+                        <!-- JSでアイコン描画 -->
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- メインコンテンツエリア -->
+        <main class="flex-grow w-full px-4 py-5">
+
+            <!-- 0. 初回アカウント設定画面（二回目以降は自動スキップ） -->
+            <section id="view-account-setup" class="hidden fade-in">
+                <div class="luxury-card rounded-xl p-5 shadow-luxury">
+                    <div class="text-center mb-6">
+                        <p class="font-script text-3xl text-accent mb-0.5">Welcome</p>
+                        <h1 class="text-lg font-medium text-gray-800">あなただけのメンバーシップ登録</h1>
+                        <p class="text-[11px] text-gray-500 mt-1.5 leading-relaxed">まずはニックネームとプロフィールアイコンを設定しましょう。<br>設定は自動で保存され、次回からはすぐに始められます。</p>
+                    </div>
+
+                    <form id="account-setup-form" class="space-y-6">
+                        <!-- ニックネーム入力 -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-2">
+                                <span class="font-english text-accent italic mr-1 text-sm">Step 1.</span> ニックネーム
+                            </label>
+                            <input type="text" id="setup-nickname" maxlength="16" placeholder="例：Mina、りん など" class="w-full p-3 text-xs bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-accent text-gray-800">
+                        </div>
+
+                        <!-- アイコン設定（写真アップロード or 6色プリセット） -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-2">
+                                <span class="font-english text-accent italic mr-1 text-sm">Step 2.</span> プロフィールアイコン
+                            </label>
+
+                            <!-- プレビュー＆写真アップロード -->
+                            <div class="flex items-center gap-4 bg-gray-50/80 p-3.5 rounded-xl border border-gray-100 mb-3">
+                                <div id="setup-avatar-preview" class="w-16 h-16 rounded-full shadow-md flex items-center justify-center overflow-hidden flex-shrink-0 border-2 border-white">
+                                    <!-- JSでリアルタイム更新 -->
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-[11px] text-gray-600 mb-2">お気に入りの写真を選ぶか、下のカラーアイコンから選択できます。</p>
+                                    <label class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-200 rounded-md text-[11px] text-gray-700 cursor-pointer hover:border-accent active:scale-95 transition-all shadow-sm">
+                                        <i class="fa-solid fa-camera text-accent"></i>
+                                        <span>写真を選択する</span>
+                                        <input type="file" id="setup-photo-input" accept="image/*" class="hidden" onchange="handleAvatarPhotoUpload(event, 'setup')">
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 6色プリセットアイコン -->
+                            <p class="text-[10px] text-gray-400 mb-2 font-english tracking-wider uppercase">Preset Elegance Icons</p>
+                            <div class="grid grid-cols-6 gap-2" id="setup-preset-list">
+                                <!-- JSで6色アイコンを生成 -->
+                            </div>
+                        </div>
+
+                        <div id="account-setup-error" class="hidden text-xs text-rose-500 text-center bg-rose-50 py-2 rounded-md"></div>
+
+                        <button type="submit" class="w-full btn-luxury py-3.5 rounded-lg text-xs font-medium tracking-widest flex items-center justify-center gap-2">
+                            <span>次へ進む（カウンセリングへ）</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 1. カウンセリング（初期質問）画面 -->
+            <section id="view-onboarding" class="hidden fade-in">
+                <div class="luxury-card rounded-xl p-5 shadow-luxury">
+                    <div class="text-center mb-6">
+                        <p class="font-script text-3xl text-accent mb-0.5">Counseling</p>
+                        <h1 class="text-lg font-medium text-gray-800"><span id="counseling-user-name" class="text-accent-dark">あなた</span>専用の垢抜けプラン</h1>
+                        <p class="text-[11px] text-gray-500 mt-1.5 leading-relaxed">美容だけでなく、教養や立ち居振る舞いまで。<br>今のあなたに必要な毎日の習慣をAIが提案します。</p>
+                    </div>
+
+                    <form id="onboarding-form" class="space-y-6">
+                        <!-- 質問0：年齢層 -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-2">
+                                <span class="font-english text-accent italic mr-1 text-sm">Q1.</span> あなたの年齢層（世代に合わせたケアを提案）
+                            </label>
+                            <select id="age-group" class="w-full p-3 text-xs bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-accent text-gray-700">
+                                <option value="10代（学生・成長期の肌ケアと基礎習慣）">10代（学生・基礎作りと清潔感）</option>
+                                <option value="20代前半（洗練されたメイク・第一印象と自己投資）" selected>20代前半（垢抜けメイク・自己投資）</option>
+                                <option value="20代後半（大人の余裕・肌質改善とキャリア教養）">20代後半（大人の余裕・肌質改善と教養）</option>
+                                <option value="30代（ハリ・ツヤ維持と上質な立ち居振る舞い）">30代（ハリ・ツヤ維持と上質な所作）</option>
+                                <option value="40代以上（エイジングケア・内面から滲み出る品格）">40代以上（エイジングケア・大人の品格）</option>
+                            </select>
+                        </div>
+
+                        <!-- 質問1：一番の悩み（外見＋内面・教養） -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-2.5">
+                                <span class="font-english text-accent italic mr-1 text-sm">Q2.</span> 磨きたい・お悩みの領域（複数タップ可）
+                            </label>
+                            <div class="grid grid-cols-2 gap-2" id="concern-options">
+                                <button type="button" class="option-tile p-3 rounded-lg text-left flex items-center justify-between text-xs" data-value="肌質・透明感アップ" onclick="toggleConcernOption(this)">
+                                    <span>肌質・透明感</span>
+                                    <i class="fa-solid fa-check check-badge text-[10px]"></i>
+                                </button>
+                                <button type="button" class="option-tile p-3 rounded-lg text-left flex items-center justify-between text-xs" data-value="ヘアケア・ツヤ髪" onclick="toggleConcernOption(this)">
+                                    <span>ヘアケア・ツヤ髪</span>
+                                    <i class="fa-solid fa-check check-badge text-[10px]"></i>
+                                </button>
+                                <button type="button" class="option-tile p-3 rounded-lg text-left flex items-center justify-between text-xs" data-value="メイクの洗練度・眉" onclick="toggleConcernOption(this)">
+                                    <span>メイク・眉の洗練</span>
+                                    <i class="fa-solid fa-check check-badge text-[10px]"></i>
+                                </button>
+                                <button type="button" class="option-tile p-3 rounded-lg text-left flex items-center justify-between text-xs" data-value="姿勢・美しい所作" onclick="toggleConcernOption(this)">
+                                    <span>姿勢・美しい所作</span>
+                                    <i class="fa-solid fa-check check-badge text-[10px]"></i>
+                                </button>
+                                <button type="button" class="option-tile p-3 rounded-lg text-left flex items-center justify-between text-xs" data-value="むくみケア・引き締め" onclick="toggleConcernOption(this)">
+                                    <span>むくみ・ボディライン</span>
+                                    <i class="fa-solid fa-check check-badge text-[10px]"></i>
+                                </button>
+                                <button type="button" class="option-tile p-3 rounded-lg text-left flex items-center justify-between text-xs" data-value="ファッション・清潔感" onclick="toggleConcernOption(this)">
+                                    <span>服装・細部の清潔感</span>
+                                    <i class="fa-solid fa-check check-badge text-[10px]"></i>
+                                </button>
+                                <button type="button" class="option-tile p-3 rounded-lg text-left flex items-center justify-between text-xs" data-value="勉強・教養・知性磨き" onclick="toggleConcernOption(this)">
+                                    <span>勉強・教養・読書</span>
+                                    <i class="fa-solid fa-check check-badge text-[10px]"></i>
+                                </button>
+                                <button type="button" class="option-tile p-3 rounded-lg text-left flex items-center justify-between text-xs" data-value="人間性・気配り・言葉遣い" onclick="toggleConcernOption(this)">
+                                    <span>人間性・気配り・言葉</span>
+                                    <i class="fa-solid fa-check check-badge text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 質問2：目指す雰囲気・人間像 -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-2.5">
+                                <span class="font-english text-accent italic mr-1 text-sm">Q3.</span> 目指す雰囲気・理想の人物像（1つ選択）
+                            </label>
+                            <div class="grid grid-cols-1 gap-2" id="style-options">
+                                <button type="button" class="option-tile is-selected p-3 rounded-lg text-left flex items-center justify-between text-xs" data-value="品格と知性を兼ね備えたエレガント系" onclick="selectStyleOption(this)">
+                                    <span>品格と知性を兼ね備えたエレガント系</span>
+                                    <i class="fa-solid fa-sparkles text-accent text-xs"></i>
+                                </button>
+                                <button type="button" class="option-tile p-3 rounded-lg text-left flex items-center justify-between text-xs" data-value="透明感と誠実さあふれる清楚・ナチュラル系" onclick="selectStyleOption(this)">
+                                    <span>透明感と誠実さあふれる清楚・ナチュラル系</span>
+                                    <i class="fa-solid fa-droplet text-accent text-xs"></i>
+                                </button>
+                                <button type="button" class="option-tile p-3 rounded-lg text-left flex items-center justify-between text-xs" data-value="自立した大人の洗練クールビューティー系" onclick="selectStyleOption(this)">
+                                    <span>自立した大人の洗練クールビューティー系</span>
+                                    <i class="fa-solid fa-gem text-accent text-xs"></i>
+                                </button>
+                                <button type="button" class="option-tile p-3 rounded-lg text-left flex items-center justify-between text-xs" data-value="周囲を惹きつける華やかで温かみのあるフェミニン系" onclick="selectStyleOption(this)">
+                                    <span>周囲を惹きつける温かみのあるフェミニン系</span>
+                                    <i class="fa-solid fa-crown text-accent text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 質問3：1日にかけられる時間 -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-2">
+                                <span class="font-english text-accent italic mr-1 text-sm">Q4.</span> 1日に自分磨きへかけられる時間
+                            </label>
+                            <select id="time-commitment" class="w-full p-3 text-xs bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-accent text-gray-700">
+                                <option value="15分程度（忙しい日でも無理なくできるケア・習慣）">15分程度（無理なく習慣化したい）</option>
+                                <option value="30分程度（美容と学びをバランスよく丁寧に）" selected>30分程度（バランスよく取り組みたい）</option>
+                                <option value="1時間以上（外見も内面も徹底的に磨きたい）">1時間以上（徹底的に自分磨きをしたい）</option>
+                            </select>
+                        </div>
+
+                        <!-- 質問4：具体的なお悩みメモ -->
+                        <div>
+                            <label class="block text-xs font-medium text-gray-700 mb-2">
+                                <span class="font-english text-accent italic mr-1 text-sm">Q5.</span> 具体的なお悩みや目標（任意）
+                            </label>
+                            <textarea id="custom-note" rows="2" placeholder="例：肌の透明感を上げたい、資格の勉強を習慣にしたい、上品な話し方を身につけたい..." class="w-full p-3 text-xs bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-accent leading-relaxed"></textarea>
+                        </div>
+
+                        <div id="onboarding-error" class="hidden text-xs text-rose-500 text-center bg-rose-50 py-2 rounded-md"></div>
+
+                        <button type="submit" class="w-full btn-luxury py-3.5 rounded-lg text-xs font-medium tracking-widest flex items-center justify-center gap-2">
+                            <span>AIにパーソナルプランを作成してもらう</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 2. カレンダーメイン画面 -->
+            <section id="view-calendar" class="hidden fade-in space-y-4">
+                <!-- ステータスサマリー -->
+                <div class="luxury-card rounded-xl p-4 shadow-luxury space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="font-english text-[10px] tracking-widest text-accent uppercase">Welcome back, <span id="dashboard-nickname" class="font-semibold">Guest</span></p>
+                            <h2 class="text-sm font-medium text-gray-800 mt-0.5 leading-snug" id="user-goal-title">品格と知性を兼ね備えたエレガント系プラン</h2>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between bg-accent-light px-3.5 py-2.5 rounded-lg">
+                        <div class="flex items-baseline gap-1.5">
+                            <span class="text-[11px] text-gray-600">今月の達成</span>
+                            <span class="font-english text-xl font-semibold text-accent-dark" id="completed-days-count">0</span>
+                            <span class="text-[10px] text-gray-500">days</span>
+                        </div>
+                        <button type="button" onclick="openTodayTasks()" class="btn-luxury px-3.5 py-1.5 rounded-md text-[11px] font-medium flex items-center gap-1">
+                            <span>今日のリストへ</span>
+                            <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- カレンダーカード -->
+                <div class="luxury-card rounded-xl p-4 shadow-luxury">
+                    <!-- 月ナビゲーション -->
+                    <div class="flex justify-between items-center mb-4">
+                        <button type="button" onclick="changeMonth(-1)" class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 active:scale-95 transition-all">
+                            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                        </button>
+                        <div class="text-center">
+                            <span class="font-script text-2xl text-accent block leading-none" id="calendar-month-en">December</span>
+                            <span class="font-english text-xs text-gray-500 tracking-widest" id="calendar-year-jp">2026年 12月</span>
+                        </div>
+                        <button type="button" onclick="changeMonth(1)" class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 active:scale-95 transition-all">
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+
+                    <!-- 曜日ヘッダー -->
+                    <div class="grid grid-cols-7 text-center mb-2 border-b border-gray-100 pb-1.5">
+                        <span class="font-english text-[10px] text-rose-400">SUN</span>
+                        <span class="font-english text-[10px] text-gray-400">MON</span>
+                        <span class="font-english text-[10px] text-gray-400">TUE</span>
+                        <span class="font-english text-[10px] text-gray-400">WED</span>
+                        <span class="font-english text-[10px] text-gray-400">THU</span>
+                        <span class="font-english text-[10px] text-gray-400">FRI</span>
+                        <span class="font-english text-[10px] text-sky-400">SAT</span>
+                    </div>
+
+                    <!-- 日付グリッド -->
+                    <div id="calendar-grid" class="grid grid-cols-7 gap-1.5">
+                        <!-- JSで動的に生成 -->
+                    </div>
+
+                    <!-- 凡例 -->
+                    <div class="mt-4 pt-3 border-t border-gray-100 flex justify-center gap-3 text-[10px] text-gray-500">
+                        <div class="flex items-center gap-1">
+                            <span class="w-2.5 h-2.5 rounded-full bg-accent-gradient inline-block"></span>
+                            <span>全達成</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span class="w-2.5 h-2.5 rounded-full border border-accent bg-accent-light inline-block"></span>
+                            <span>進行中</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span class="w-2.5 h-2.5 rounded-full border border-gray-300 inline-block"></span>
+                            <span>未提案（タップで生成）</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- フッター -->
+        <footer class="w-full py-4 text-center text-[10px] text-gray-400 border-t border-gray-100 bg-white/60">
+            <p class="font-english tracking-widest">&copy; 2026 L'Éclat Concierge. Refine Inside & Out.</p>
+        </footer>
+
+        <!-- モーダル1：1日のタスク詳細（何月何日にすることリスト） -->
+        <div id="task-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center">
+            <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-[430px] w-full p-5 pb-7 shadow-2xl border-t border-gray-100 relative max-h-[88vh] overflow-y-auto fade-in">
+                <!-- スマホ向けドラッグバー装飾 -->
+                <div class="w-10 h-1 bg-gray-200 rounded-full mx-auto mb-3 sm:hidden"></div>
+
+                <!-- 閉じるボタン -->
+                <button type="button" onclick="closeTaskModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-50 active:bg-gray-200 flex items-center justify-center text-gray-500 transition-colors">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+
+                <!-- 日付タイトル -->
+                <div class="text-center mb-5">
+                    <p class="font-script text-2xl text-accent">Daily Ritual</p>
+                    <h3 id="modal-date-title" class="text-lg font-medium text-gray-800 mt-0.5">12月14日にすることリスト</h3>
+                    <p id="modal-theme-subtitle" class="text-[11px] text-accent-dark mt-1 font-medium"></p>
+                </div>
+
+                <!-- ローディング表示 -->
+                <div id="task-loading" class="hidden py-10 flex flex-col items-center justify-center text-center">
+                    <div class="luxury-spinner mb-3"></div>
+                    <p class="text-xs text-gray-700 font-medium">AIコンシェルジュがメニューを考案中...</p>
+                    <p class="text-[11px] text-gray-400 mt-1">外見のケアと内面・知性を磨く習慣を組み立てています</p>
+                </div>
+
+                <!-- タスクリスト本体 -->
+                <div id="task-content" class="space-y-3.5">
+                    <!-- 達成バナー（全チェック時に表示） -->
+                    <div id="day-complete-banner" class="hidden bg-accent-light border border-accent/30 rounded-lg p-3.5 text-center fade-in">
+                        <p class="font-script text-2xl text-accent-dark">Congratulations!</p>
+                        <p class="text-xs font-medium text-gray-800 mt-0.5">1日の垢抜けタスクをすべて達成しました！</p>
+                        <p class="text-[10px] text-gray-500 mt-1">外見の美しさと内面の輝きがまたひとつ磨かれました。</p>
+                    </div>
+
+                    <!-- チェックリスト -->
+                    <div id="task-list-container" class="space-y-2.5">
+                        <!-- JSで動的に挿入 -->
+                    </div>
+
+                    <!-- AIワンポイントアドバイス -->
+                    <div id="ai-advice-box" class="bg-gray-50 rounded-lg p-3.5 border-l-2 border-accent mt-4">
+                        <div class="flex items-center gap-1.5 text-[11px] font-medium text-accent-dark mb-1">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>Concierge's Note</span>
+                        </div>
+                        <p id="ai-advice-text" class="text-[11px] text-gray-600 leading-relaxed"></p>
+                    </div>
+
+                    <!-- 再生成・閉じるボタン -->
+                    <div class="pt-3 flex justify-between items-center border-t border-gray-100">
+                        <button type="button" onclick="regenerateDayTasks()" class="text-[11px] text-gray-400 hover:text-accent active:scale-95 transition-all flex items-center gap-1 py-1.5">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>別メニューを提案</span>
+                        </button>
+                        <button type="button" onclick="closeTaskModal()" class="btn-luxury px-5 py-2 rounded-lg text-xs tracking-wider">
+                            完了して閉じる
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- モーダル2：設定（アクセントカラー変更） -->
+        <div id="settings-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center">
+            <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-[430px] w-full p-5 pb-7 shadow-2xl border-t border-gray-100 relative fade-in">
+                <div class="w-10 h-1 bg-gray-200 rounded-full mx-auto mb-3 sm:hidden"></div>
+                <button type="button" onclick="toggleSettingsModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-500">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+
+                <div class="text-center mb-5">
+                    <p class="font-script text-2xl text-accent">Settings</p>
+                    <h3 class="text-base font-medium text-gray-800">テーマカラー設定</h3>
+                    <p class="text-[11px] text-gray-500 mt-0.5">お好みのアクセントカラーをお選びください。</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 mb-5">
+                    <button type="button" onclick="setTheme('lavender')" class="theme-btn p-2.5 rounded-lg border border-gray-200 flex items-center gap-2.5 transition-all text-left" data-theme-choice="lavender">
+                        <span class="w-5 h-5 rounded-full shadow-inner flex-shrink-0" style="background: #A688FA;"></span>
+                        <div>
+                            <span class="block text-xs font-medium text-gray-800">薄紫 (標準)</span>
+                            <span class="block font-english text-[10px] text-gray-400">Lavender</span>
+                        </div>
+                    </button>
+                    <button type="button" onclick="setTheme('pink')" class="theme-btn p-2.5 rounded-lg border border-gray-200 flex items-center gap-2.5 transition-all text-left" data-theme-choice="pink">
+                        <span class="w-5 h-5 rounded-full shadow-inner flex-shrink-0" style="background: #E88D9E;"></span>
+                        <div>
+                            <span class="block text-xs font-medium text-gray-800">ピンク</span>
+                            <span class="block font-english text-[10px] text-gray-400">Rose Pink</span>
+                        </div>
+                    </button>
+                    <button type="button" onclick="setTheme('skyblue')" class="theme-btn p-2.5 rounded-lg border border-gray-200 flex items-center gap-2.5 transition-all text-left" data-theme-choice="skyblue">
+                        <span class="w-5 h-5 rounded-full shadow-inner flex-shrink-0" style="background: #7BB8D8;"></span>
+                        <div>
+                            <span class="block text-xs font-medium text-gray-800">水色</span>
+                            <span class="block font-english text-[10px] text-gray-400">Sky Blue</span>
+                        </div>
+                    </button>
+                    <button type="button" onclick="setTheme('gold')" class="theme-btn p-2.5 rounded-lg border border-gray-200 flex items-center gap-2.5 transition-all text-left" data-theme-choice="gold">
+                        <span class="w-5 h-5 rounded-full shadow-inner flex-shrink-0" style="background: #C5A059;"></span>
+                        <div>
+                            <span class="block text-xs font-medium text-gray-800">ゴールド</span>
+                            <span class="block font-english text-[10px] text-gray-400">Champagne Gold</span>
+                        </div>
+                    </button>
+                    <button type="button" onclick="setTheme('silver')" class="theme-btn p-2.5 rounded-lg border border-gray-200 flex items-center gap-2.5 transition-all text-left" data-theme-choice="silver">
+                        <span class="w-5 h-5 rounded-full shadow-inner flex-shrink-0" style="background: #8E959E;"></span>
+                        <div>
+                            <span class="block text-xs font-medium text-gray-800">シルバー</span>
+                            <span class="block font-english text-[10px] text-gray-400">Platinum Silver</span>
+                        </div>
+                    </button>
+                    <button type="button" onclick="setTheme('green')" class="theme-btn p-2.5 rounded-lg border border-gray-200 flex items-center gap-2.5 transition-all text-left" data-theme-choice="green">
+                        <span class="w-5 h-5 rounded-full shadow-inner flex-shrink-0" style="background: #7FA88C;"></span>
+                        <div>
+                            <span class="block text-xs font-medium text-gray-800">グリーン</span>
+                            <span class="block font-english text-[10px] text-gray-400">Sage Green</span>
+                        </div>
+                    </button>
+                </div>
+
+                <button type="button" onclick="toggleSettingsModal()" class="w-full btn-luxury py-2.5 rounded-lg text-xs tracking-widest">
+                    完了
+                </button>
+            </div>
+        </div>
+
+        <!-- モーダル3：マイアカウント（実績確認・ニックネーム＆アイコン編集） -->
+        <div id="account-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center">
+            <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-[430px] w-full p-5 pb-7 shadow-2xl border-t border-gray-100 relative max-h-[90vh] overflow-y-auto fade-in">
+                <div class="w-10 h-1 bg-gray-200 rounded-full mx-auto mb-3 sm:hidden"></div>
+                <button type="button" onclick="closeAccountModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-500">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+
+                <div class="text-center mb-4">
+                    <p class="font-script text-2xl text-accent">My Profile</p>
+                    <h3 class="text-base font-medium text-gray-800">アカウント＆これまでの軌跡</h3>
+                </div>
+
+                <!-- これまでの達成実績サマリー -->
+                <div class="grid grid-cols-2 gap-2.5 mb-5">
+                    <div class="bg-accent-light/80 border border-accent/20 rounded-xl p-3 text-center">
+                        <p class="text-[10px] text-gray-500 mb-0.5">累計達成タスク数</p>
+                        <div class="flex items-baseline justify-center gap-1">
+                            <span id="stat-total-tasks" class="font-english text-2xl font-semibold text-accent-dark">0</span>
+                            <span class="text-[10px] text-gray-500">tasks</span>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-100 rounded-xl p-3 text-center">
+                        <p class="text-[10px] text-gray-500 mb-0.5">全クリ達成日数</p>
+                        <div class="flex items-baseline justify-center gap-1">
+                            <span id="stat-total-days" class="font-english text-2xl font-semibold text-gray-800">0</span>
+                            <span class="text-[10px] text-gray-500">days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- プロフィール編集フォーム -->
+                <div class="space-y-4 border-t border-gray-100 pt-4">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-1.5">ニックネーム変更</label>
+                        <input type="text" id="edit-nickname" maxlength="16" class="w-full p-2.5 text-xs bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-accent text-gray-800">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-gray-700 mb-2">アイコン変更</label>
+                        <div class="flex items-center gap-3.5 bg-gray-50/80 p-3 rounded-xl border border-gray-100 mb-2.5">
+                            <div id="edit-avatar-preview" class="w-14 h-14 rounded-full shadow-sm flex items-center justify-center overflow-hidden flex-shrink-0 border-2 border-white"></div>
+                            <div class="flex-1">
+                                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-200 rounded-md text-[11px] text-gray-700 cursor-pointer hover:border-accent active:scale-95 transition-all shadow-sm">
+                                    <i class="fa-solid fa-camera text-accent"></i>
+                                    <span>カメラロールから写真を選択</span>
+                                    <input type="file" id="edit-photo-input" accept="image/*" class="hidden" onchange="handleAvatarPhotoUpload(event, 'edit')">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-6 gap-2" id="edit-preset-list">
+                            <!-- JSで6色アイコンを生成 -->
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="saveEditedAccount()" class="w-full btn-luxury py-3 rounded-lg text-xs font-medium tracking-widest mt-2">
+                        変更を保存する
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // クラウドストレージ（Firestore）初期化
+        // ==========================================
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+
+        if (firebaseConfig) {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            auth = getAuth(app);
+        }
+
+        // ==========================================
+        // 6色プリセットアイコン定義（紫・ピンク・水色・ゴールド・シルバー・グリーン）
+        // ==========================================
+        const PRESET_AVATARS = [
+            { id: 'lavender', name: '紫', gradient: 'linear-gradient(135deg, #C4B0FF 0%, #8E6CEF 100%)', icon: 'fa-crown' },
+            { id: 'pink', name: 'ピンク', gradient: 'linear-gradient(135deg, #F4B3C0 0%, #DF7488 100%)', icon: 'fa-heart' },
+            { id: 'skyblue', name: '水色', gradient: 'linear-gradient(135deg, #A3D1EA 0%, #64A5C8 100%)', icon: 'fa-droplet' },
+            { id: 'gold', name: 'ゴールド', gradient: 'linear-gradient(135deg, #DFC286 0%, #B58E43 100%)', icon: 'fa-star' },
+            { id: 'silver', name: 'シルバー', gradient: 'linear-gradient(135deg, #C8CFD6 0%, #7A828C 100%)', icon: 'fa-gem' },
+            { id: 'green', name: 'グリーン', gradient: 'linear-gradient(135deg, #A6C7B0 0%, #6B9679 100%)', icon: 'fa-leaf' }
+        ];
+
+        // 編集中の一時アイコン状態
+        let tempSetupAvatar = { type: 'preset', presetId: 'lavender', photoData: null };
+        let tempEditAvatar = { type: 'preset', presetId: 'lavender', photoData: null };
+
+        // ==========================================
+        // アプリケーション状態管理
+        // ==========================================
+        let appState = {
+            theme: 'lavender',
+            account: null, // { nickname: '', avatar: { type: 'preset'|'photo', presetId: '', photoData: '' } }
+            profile: null, // { age: '', concerns: [], style: '', time: '', note: '' }
+            tasksByDate: {}, // 'YYYY-MM-DD': { themeTitle: '', advice: '', tasks: [{ id, text, category, completed }] }
+            currentYear: new Date().getFullYear(),
+            currentMonth: new Date().getMonth(), // 0-indexed
+            selectedDateStr: null
+        };
+
+        // ==========================================
+        // クラウド＆ローカルデータ永続化（保存・読み込み）
+        // ==========================================
+        async function initAuthAndLoadState() {
+            const localSaved = localStorage.getItem('leclat_glowup_state_v2');
+            if (localSaved) {
+                try {
+                    const parsed = JSON.parse(localSaved);
+                    appState = { ...appState, ...parsed };
+                } catch (e) {
+                    console.error('Local state parse error:', e);
+                }
+            }
+
+            if (auth && db) {
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+
+                    if (currentUser) {
+                        const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'appData', 'state');
+                        const docSnap = await getDoc(docRef);
+                        if (docSnap.exists()) {
+                            const cloudData = docSnap.data();
+                            appState = { ...appState, ...cloudData };
+                            localStorage.setItem('leclat_glowup_state_v2', JSON.stringify(appState));
+                        } else if (appState.account || appState.profile) {
+                            await saveState();
+                        }
+                    }
+                } catch (err) {
+                    console.warn('Cloud sync skipped, using local storage:', err);
+                }
+            }
+
+            applyTheme(appState.theme || 'lavender');
+            renderPresetLists();
+
+            // 画面分岐：1.アカウント未設定ならアカウント設定 -> 2.カウンセリング未設定なら質問画面 -> 3.カレンダー画面
+            if (!appState.account) {
+                updateHeaderAccountUI();
+                updateAvatarPreview('setup', tempSetupAvatar);
+                showView('account-setup');
+            } else if (!appState.profile) {
+                updateHeaderAccountUI();
+                document.getElementById('counseling-user-name').textContent = appState.account.nickname;
+                showView('onboarding');
+            } else {
+                updateHeaderAccountUI();
+                updateGoalSummary();
+                renderCalendar();
+                showView('calendar');
+            }
+        }
+
+        async function saveState() {
+            const payload = {
+                theme: appState.theme,
+                account: appState.account,
+                profile: appState.profile,
+                tasksByDate: appState.tasksByDate
+            };
+            localStorage.setItem('leclat_glowup_state_v2', JSON.stringify(payload));
+
+            if (db && currentUser) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'appData', 'state');
+                    await setDoc(docRef, payload, { merge: true });
+                } catch (err) {
+                    console.warn('Cloud save failed:', err);
+                }
+            }
+        }
+
+        // ==========================================
+        // アカウント＆アイコン管理ロジック
+        // ==========================================
+        function getAvatarInnerHtml(avatarObj, iconSizeClass = 'text-sm') {
+            if (!avatarObj) avatarObj = { type: 'preset', presetId: 'lavender' };
+            if (avatarObj.type === 'photo' && avatarObj.photoData) {
+                return `<img src="${avatarObj.photoData}" alt="Icon" class="w-full h-full object-cover">`;
+            }
+            const preset = PRESET_AVATARS.find(p => p.id === avatarObj.presetId) || PRESET_AVATARS[0];
+            return `
+                <div class="w-full h-full flex items-center justify-center text-white" style="background: ${preset.gradient};">
+                    <i class="fa-solid ${preset.icon} ${iconSizeClass}"></i>
+                </div>
+            `;
+        }
+
+        function renderPresetLists() {
+            ['setup', 'edit'].forEach(mode => {
+                const container = document.getElementById(`${mode}-preset-list`);
+                if (!container) return;
+                container.innerHTML = '';
+                PRESET_AVATARS.forEach(preset => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'avatar-choice aspect-square rounded-full flex flex-col items-center justify-center text-white shadow-sm transition-all active:scale-95';
+                    btn.style.background = preset.gradient;
+                    btn.title = preset.name;
+                    btn.setAttribute('data-preset-id', preset.id);
+                    btn.innerHTML = `<i class="fa-solid ${preset.icon} text-xs"></i>`;
+                    btn.onclick = () => selectPresetAvatar(mode, preset.id);
+                    container.appendChild(btn);
+                });
+            });
+        }
+
+        function selectPresetAvatar(mode, presetId) {
+            const target = mode === 'setup' ? tempSetupAvatar : tempEditAvatar;
+            target.type = 'preset';
+            target.presetId = presetId;
+            target.photoData = null;
+            updateAvatarPreview(mode, target);
+        }
+
+        function updateAvatarPreview(mode, avatarObj) {
+            const previewEl = document.getElementById(`${mode}-avatar-preview`);
+            if (previewEl) {
+                previewEl.innerHTML = getAvatarInnerHtml(avatarObj, 'text-xl');
+            }
+            const listEl = document.getElementById(`${mode}-preset-list`);
+            if (listEl) {
+                listEl.querySelectorAll('.avatar-choice').forEach(btn => {
+                    if (avatarObj.type === 'preset' && btn.getAttribute('data-preset-id') === avatarObj.presetId) {
+                        btn.classList.add('is-selected');
+                    } else {
+                        btn.classList.remove('is-selected');
+                    }
+                });
+            }
+        }
+
+        // 写真アップロード時の自動リサイズ圧縮（クラウド・ローカル保存容量に最適化）
+        window.handleAvatarPhotoUpload = function(event, mode) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxSize = 200; // アイコン用に200x200へ正方形クロップ＆圧縮
+                    canvas.width = maxSize;
+                    canvas.height = maxSize;
+                    const ctx = canvas.getContext('2d');
+
+                    const minSide = Math.min(img.width, img.height);
+                    const sx = (img.width - minSide) / 2;
+                    const sy = (img.height - minSide) / 2;
+                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, maxSize, maxSize);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    const target = mode === 'setup' ? tempSetupAvatar : tempEditAvatar;
+                    target.type = 'photo';
+                    target.photoData = compressedDataUrl;
+                    updateAvatarPreview(mode, target);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        // 初回アカウント登録フォーム送信
+        document.getElementById('account-setup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nicknameInput = document.getElementById('setup-nickname').value.trim();
+            const errorEl = document.getElementById('account-setup-error');
+
+            if (!nicknameInput) {
+                errorEl.textContent = 'ニックネームを入力してください。';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            errorEl.classList.add('hidden');
+
+            appState.account = {
+                nickname: nicknameInput,
+                avatar: { ...tempSetupAvatar }
+            };
+            await saveState();
+
+            updateHeaderAccountUI();
+            document.getElementById('counseling-user-name').textContent = appState.account.nickname;
+            showView('onboarding');
+        });
+
+        function updateHeaderAccountUI() {
+            const btn = document.getElementById('header-account-btn');
+            const recounselBtn = document.getElementById('header-recounsel-btn');
+            if (appState.account) {
+                btn.classList.remove('hidden');
+                btn.innerHTML = getAvatarInnerHtml(appState.account.avatar, 'text-xs');
+            } else {
+                btn.classList.add('hidden');
+            }
+            if (!appState.profile) {
+                recounselBtn.classList.add('hidden');
+            } else {
+                recounselBtn.classList.remove('hidden');
+            }
+        }
+
+        window.handleLogoClick = function() {
+            if (!appState.account) {
+                showView('account-setup');
+            } else if (!appState.profile) {
+                showView('onboarding');
+            } else {
+                showView('calendar');
+            }
+        };
+
+        // マイアカウントモーダル表示＆実績集計
+        window.openAccountModal = function() {
+            if (!appState.account) return;
+
+            // 全期間の累計達成タスク数＆全達成日数を集計
+            let totalCompletedTasks = 0;
+            let totalCompletedDays = 0;
+            Object.values(appState.tasksByDate || {}).forEach(dayData => {
+                if (dayData && Array.isArray(dayData.tasks) && dayData.tasks.length > 0) {
+                    const doneCount = dayData.tasks.filter(t => t.completed).length;
+                    totalCompletedTasks += doneCount;
+                    if (doneCount === dayData.tasks.length) {
+                        totalCompletedDays++;
+                    }
+                }
+            });
+
+            document.getElementById('stat-total-tasks').textContent = totalCompletedTasks;
+            document.getElementById('stat-total-days').textContent = totalCompletedDays;
+
+            // 現在のプロフィールを編集フォームへセット
+            document.getElementById('edit-nickname').value = appState.account.nickname;
+            tempEditAvatar = { ...appState.account.avatar };
+            updateAvatarPreview('edit', tempEditAvatar);
+
+            document.getElementById('account-modal').classList.remove('hidden');
+        };
+
+        window.closeAccountModal = function() {
+            document.getElementById('account-modal').classList.add('hidden');
+        };
+
+        window.saveEditedAccount = async function() {
+            const newName = document.getElementById('edit-nickname').value.trim();
+            if (!newName) return;
+
+            appState.account = {
+                nickname: newName,
+                avatar: { ...tempEditAvatar }
+            };
+            await saveState();
+
+            updateHeaderAccountUI();
+            updateGoalSummary();
+            closeAccountModal();
+        };
+
+        // ==========================================
+        // テーマカラー管理
+        // ==========================================
+        function applyTheme(themeName) {
+            appState.theme = themeName;
+            document.body.setAttribute('data-theme', themeName);
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                if (btn.getAttribute('data-theme-choice') === themeName) {
+                    btn.classList.add('border-accent', 'bg-accent-light');
+                } else {
+                    btn.classList.remove('border-accent', 'bg-accent-light');
+                }
+            });
+        }
+
+        window.setTheme = async function(themeName) {
+            applyTheme(themeName);
+            await saveState();
+            renderCalendar();
+        };
+
+        window.toggleSettingsModal = function() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.toggle('hidden');
+        };
+
+        // ==========================================
+        // 画面遷移・カウンセリング操作
+        // ==========================================
+        window.showView = function(viewName) {
+            document.getElementById('view-account-setup').classList.add('hidden');
+            document.getElementById('view-onboarding').classList.add('hidden');
+            document.getElementById('view-calendar').classList.add('hidden');
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+        };
+
+        window.toggleConcernOption = function(btn) {
+            btn.classList.toggle('is-selected');
+        };
+
+        window.selectStyleOption = function(btn) {
+            document.querySelectorAll('#style-options .option-tile').forEach(el => {
+                el.classList.remove('is-selected');
+            });
+            btn.classList.add('is-selected');
+        };
+
+        window.openOnboarding = function(isReset = false) {
+            if (appState.account) {
+                document.getElementById('counseling-user-name').textContent = appState.account.nickname;
+            }
+            if (isReset && appState.profile) {
+                if (appState.profile.age) {
+                    document.getElementById('age-group').value = appState.profile.age;
+                }
+                document.querySelectorAll('#concern-options .option-tile').forEach(btn => {
+                    const val = btn.getAttribute('data-value');
+                    if (appState.profile.concerns.includes(val)) {
+                        btn.classList.add('is-selected');
+                    } else {
+                        btn.classList.remove('is-selected');
+                    }
+                });
+                document.querySelectorAll('#style-options .option-tile').forEach(btn => {
+                    const val = btn.getAttribute('data-value');
+                    if (val === appState.profile.style) {
+                        btn.classList.add('is-selected');
+                    } else {
+                        btn.classList.remove('is-selected');
+                    }
+                });
+                document.getElementById('time-commitment').value = appState.profile.time;
+                document.getElementById('custom-note').value = appState.profile.note || '';
+            }
+            showView('onboarding');
+        };
+
+        document.getElementById('onboarding-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const selectedConcerns = Array.from(document.querySelectorAll('#concern-options .option-tile.is-selected'))
+                .map(el => el.getAttribute('data-value'));
+            const errorEl = document.getElementById('onboarding-error');
+
+            if (selectedConcerns.length === 0) {
+                errorEl.textContent = '磨きたい領域・お悩みを少なくとも1つタップして選択してください。';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            errorEl.classList.add('hidden');
+
+            const age = document.getElementById('age-group').value;
+            const selectedStyleEl = document.querySelector('#style-options .option-tile.is-selected');
+            const style = selectedStyleEl ? selectedStyleEl.getAttribute('data-value') : '品格と知性を兼ね備えたエレガント系';
+            const time = document.getElementById('time-commitment').value;
+            const note = document.getElementById('custom-note').value.trim();
+
+            appState.profile = { age, concerns: selectedConcerns, style, time, note };
+            await saveState();
+
+            updateHeaderAccountUI();
+            updateGoalSummary();
+            renderCalendar();
+            showView('calendar');
+
+            openTodayTasks();
+        });
+
+        function updateGoalSummary() {
+            if (appState.account) {
+                document.getElementById('dashboard-nickname').textContent = appState.account.nickname;
+            }
+            if (!appState.profile) return;
+            const shortAge = appState.profile.age ? appState.profile.age.split('（')[0] : '';
+            document.getElementById('user-goal-title').textContent =
+                `${shortAge ? shortAge + '・' : ''}${appState.profile.style}`;
+        }
+
+        // ==========================================
+        // カレンダー描画ロジック
+        // ==========================================
+        const monthNamesEn = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        window.changeMonth = function(delta) {
+            appState.currentMonth += delta;
+            if (appState.currentMonth < 0) {
+                appState.currentMonth = 11;
+                appState.currentYear--;
+            } else if (appState.currentMonth > 11) {
+                appState.currentMonth = 0;
+                appState.currentYear++;
+            }
+            renderCalendar();
+        };
+
+        function formatDateKey(year, month, day) {
+            const m = String(month + 1).padStart(2, '0');
+            const d = String(day).padStart(2, '0');
+            return `${year}-${m}-${d}`;
+        }
+
+        function renderCalendar() {
+            const year = appState.currentYear;
+            const month = appState.currentMonth;
+
+            document.getElementById('calendar-month-en').textContent = monthNamesEn[month];
+            document.getElementById('calendar-year-jp').textContent = `${year}年 ${month + 1}月`;
+
+            const firstDayOfWeek = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+
+            const today = new Date();
+            const todayKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+
+            let completedDaysInMonth = 0;
+
+            // 月初の空白セル
+            for (let i = 0; i < firstDayOfWeek; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'aspect-square';
+                grid.appendChild(emptyCell);
+            }
+
+            // 日付セル
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateKey = formatDateKey(year, month, day);
+                const dayData = appState.tasksByDate[dateKey];
+                const isToday = (dateKey === todayKey);
+
+                let statusClass = 'bg-white border border-gray-100 text-gray-700 hover:border-accent';
+                let badgeHtml = '';
+
+                if (dayData && dayData.tasks && dayData.tasks.length > 0) {
+                    const total = dayData.tasks.length;
+                    const done = dayData.tasks.filter(t => t.completed).length;
+                    if (done === total) {
+                        statusClass = 'bg-accent-gradient text-white border-transparent shadow-sm';
+                        badgeHtml = '<i class="fa-solid fa-crown text-[8px] mt-0.5"></i>';
+                        completedDaysInMonth++;
+                    } else {
+                        statusClass = 'bg-accent-light border border-accent text-accent-dark font-medium';
+                        badgeHtml = `<span class="text-[8px] leading-none mt-0.5 font-english">${done}/${total}</span>`;
+                    }
+                }
+
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.className = `aspect-square rounded-lg flex flex-col items-center justify-center transition-all active:scale-95 relative ${statusClass} ${isToday ? 'ring-1 ring-offset-1 ring-gray-400' : ''}`;
+                cell.onclick = () => openDayModal(dateKey, month + 1, day);
+
+                cell.innerHTML = `
+                    <span class="font-english text-sm leading-none">${day}</span>
+                    ${badgeHtml}
+                `;
+                grid.appendChild(cell);
+            }
+
+            document.getElementById('completed-days-count').textContent = completedDaysInMonth;
+        }
+
+        window.openTodayTasks = function() {
+            const today = new Date();
+            appState.currentYear = today.getFullYear();
+            appState.currentMonth = today.getMonth();
+            renderCalendar();
+            const dateKey = formatDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+            openDayModal(dateKey, today.getMonth() + 1, today.getDate());
+        };
+
+        // ==========================================
+        // 1日のタスク詳細モーダル & AI生成ロジック
+        // ==========================================
+        window.openDayModal = async function(dateKey, monthNum, dayNum) {
+            appState.selectedDateStr = dateKey;
+            document.getElementById('modal-date-title').textContent = `${monthNum}月${dayNum}日にすることリスト`;
+            document.getElementById('task-modal').classList.remove('hidden');
+
+            if (appState.tasksByDate[dateKey]) {
+                renderTaskModalContent(appState.tasksByDate[dateKey]);
+            } else {
+                await generateAndSaveTasksForDate(dateKey, monthNum, dayNum);
+            }
+        };
+
+        window.closeTaskModal = function() {
+            document.getElementById('task-modal').classList.add('hidden');
+            renderCalendar();
+        };
+
+        window.regenerateDayTasks = async function() {
+            if (!appState.selectedDateStr) return;
+            const parts = appState.selectedDateStr.split('-');
+            await generateAndSaveTasksForDate(appState.selectedDateStr, parseInt(parts[1], 10), parseInt(parts[2], 10));
+        };
+
+        async function generateAndSaveTasksForDate(dateKey, monthNum, dayNum) {
+            document.getElementById('task-loading').classList.remove('hidden');
+            document.getElementById('task-content').classList.add('hidden');
+
+            const profile = appState.profile || {
+                age: '20代前半（垢抜けメイク・自己投資）',
+                concerns: ['肌質・透明感アップ', '勉強・教養・知性磨き', '人間性・気配り・言葉遣い'],
+                style: '品格と知性を兼ね備えたエレガント系',
+                time: '30分程度',
+                note: ''
+            };
+
+            const prompt = `
+あなたは外見の美しさだけでなく、知性・教養・人間性・立ち居振る舞いまでトータルでプロデュースする一流のパーソナルコンシェルジュです。
+以下のユーザープロフィール（特に【年齢層】に応じた適切な美容ケア・ライフスタイル・教養レベル）に基づき、${monthNum}月${dayNum}日に実践すべき「本当の意味で垢抜けるための具体的な1日のアクションリスト（3〜4個）」を作成してください。
+
+【ユーザー情報】
+- 年齢層: ${profile.age || '20代前半'}
+- 磨きたい領域・悩み: ${profile.concerns.join('、')}
+- 目指す雰囲気・理想像: ${profile.style}
+- 1日にかけられる時間: ${profile.time}
+- 自由記述の目標・悩み: ${profile.note || '特になし'}
+
+【要件】
+1. ユーザーの「年齢層」に最適なケア方法（例：10代なら過度なケアを避けた保湿・紫外線対策・基礎学習、20代なら肌質改善・メイク洗練・自己投資、30代〜40代以上なら保湿とエイジングケア・上質な所作や深い教養など）を反映させること。
+2. 選択領域に合わせて、外見ケアと内面・知性磨き（読書・学び・美しい言葉遣い・周囲への感謝や気配りなど）をバランスよく組み込むこと。
+3. 今日すぐに行動に移せる具体的で洗練されたタスクにすること。
+4. 優雅でモチベーションが高まる洗練された日本語で記述すること。
+`;
+
+            try {
+                const apiKey = "";
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: {
+                            responseMimeType: "application/json",
+                            responseSchema: {
+                                type: "OBJECT",
+                                properties: {
+                                    themeTitle: { type: "STRING", description: "その日のエレガントなサブテーマ（15文字以内）" },
+                                    advice: { type: "STRING", description: "コンシェルジュからの優雅なワンポイント助言（60文字以内）" },
+                                    tasks: {
+                                        type: "ARRAY",
+                                        items: {
+                                            type: "OBJECT",
+                                            properties: {
+                                                category: { type: "STRING", description: "カテゴリ（例：Skincare / Study / Manner / Hair）" },
+                                                text: { type: "STRING", description: "具体的なアクション内容（35文字以内）" }
+                                            },
+                                            required: ["category", "text"]
+                                        }
+                                    }
+                                },
+                                required: ["themeTitle", "advice", "tasks"]
+                            }
+                        }
+                    })
+                });
+
+                if (!response.ok) throw new Error('API request failed');
+
+                const result = await response.json();
+                const textResponse = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                const parsed = JSON.parse(textResponse);
+
+                const formattedData = {
+                    themeTitle: parsed.themeTitle || "内面と外見を磨く特別な1日",
+                    advice: parsed.advice || "丁寧な所作と小さな学びの積み重ねが、あなたの品格を創ります。",
+                    tasks: (parsed.tasks || []).map((t, idx) => ({
+                        id: `task-${Date.now()}-${idx}`,
+                        category: t.category || "Glow Up",
+                        text: t.text,
+                        completed: false
+                    }))
+                };
+
+                appState.tasksByDate[dateKey] = formattedData;
+                await saveState();
+                renderTaskModalContent(formattedData);
+
+            } catch (error) {
+                console.warn('Fallback task generation used:', error);
+                const fallbackData = generateFallbackTasks(profile, dayNum);
+                appState.tasksByDate[dateKey] = fallbackData;
+                await saveState();
+                renderTaskModalContent(fallbackData);
+            } finally {
+                document.getElementById('task-loading').classList.add('hidden');
+                document.getElementById('task-content').classList.remove('hidden');
+            }
+        }
+
+        function generateFallbackTasks(profile, dayNum) {
+            const ageStr = profile.age || '';
+            const isTeen = ageStr.includes('10代');
+            const isAdult30Plus = ageStr.includes('30代') || ageStr.includes('40代');
+
+            const beautyTask = isTeen
+                ? { category: "Skincare", text: "洗顔後は優しく水分を拭き取り、基本の保湿とUVケアを徹底する" }
+                : isAdult30Plus
+                ? { category: "Aging Care", text: "首元やデコルテまで美容液とクリームを丁寧に馴染ませる" }
+                : { category: "Skincare", text: "化粧水をハンドプレスで2回重ね付けし、透明感を引き出す" };
+
+            const mindTask = isTeen
+                ? { category: "Study & Mind", text: "スマホを置いて20分間集中して勉強や読書に取り組み、姿勢を正す" }
+                : { category: "Culture & Grace", text: "本や良質な記事を15分読み、会話で丁寧な言葉遣いを意識する" };
+
+            const extraTask = dayNum % 2 === 0
+                ? { category: "Manner", text: "周囲の人へ感謝の言葉を1つ伝え、背筋を伸ばして歩く" }
+                : { category: "Hair & Detail", text: "寝る前に毛先へヘアオイルを馴染ませ、翌朝のツヤを整える" };
+
+            return {
+                themeTitle: isTeen ? "基礎と知性を育むピュア習慣" : isAdult30Plus ? "艶と品格を纏う上質な1日" : "洗練と知性を磨くデイリーケア",
+                advice: "外見の清潔感と内面の落ち着きが合わさることで、凛としたオーラが生まれます。",
+                tasks: [
+                    { id: `fb-1-${Date.now()}`, ...beautyTask, completed: false },
+                    { id: `fb-2-${Date.now()}`, ...mindTask, completed: false },
+                    { id: `fb-3-${Date.now()}`, ...extraTask, completed: false }
+                ]
+            };
+        }
+
+        function renderTaskModalContent(dayData) {
+            document.getElementById('modal-theme-subtitle').textContent = `― ${dayData.themeTitle} ―`;
+            document.getElementById('ai-advice-text').textContent = dayData.advice;
+
+            const container = document.getElementById('task-list-container');
+            container.innerHTML = '';
+
+            dayData.tasks.forEach((task, index) => {
+                const itemEl = document.createElement('label');
+                itemEl.className = `flex items-start gap-3 p-3.5 rounded-lg border transition-all cursor-pointer ${
+                    task.completed
+                        ? 'bg-accent-light/60 border-accent/30 text-gray-400'
+                        : 'bg-white border-gray-100 hover:border-accent/50 text-gray-800 shadow-sm'
+                }`;
+
+                itemEl.innerHTML = `
+                    <input type="checkbox" class="custom-checkbox mt-0.5" ${task.completed ? 'checked' : ''} onchange="toggleTaskCheck(${index})">
+                    <div class="flex-1">
+                        <span class="block font-english text-[10px] tracking-widest uppercase text-accent mb-0.5">${task.category}</span>
+                        <span class="text-xs leading-relaxed block ${task.completed ? 'line-through' : ''}">${task.text}</span>
+                    </div>
+                `;
+                container.appendChild(itemEl);
+            });
+
+            checkAllTasksCompleted(dayData, false);
+        }
+
+        window.toggleTaskCheck = async function(index) {
+            const dateKey = appState.selectedDateStr;
+            if (!dateKey || !appState.tasksByDate[dateKey]) return;
+
+            const dayData = appState.tasksByDate[dateKey];
+            dayData.tasks[index].completed = !dayData.tasks[index].completed;
+
+            await saveState();
+            renderTaskModalContent(dayData);
+            checkAllTasksCompleted(dayData, true);
+        };
+
+        function checkAllTasksCompleted(dayData, triggerConfetti) {
+            const allDone = dayData.tasks.length > 0 && dayData.tasks.every(t => t.completed);
+            const banner = document.getElementById('day-complete-banner');
+
+            if (allDone) {
+                banner.classList.remove('hidden');
+                if (triggerConfetti && typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 55,
+                        spread: 60,
+                        origin: { y: 0.7 },
+                        colors: ['#A688FA', '#E88D9E', '#C5A059', '#7BB8D8']
+                    });
+                }
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        // アプリ起動時の初期化実行
+        initAuthAndLoadState();
+    </script>
+</body>
+</html>
